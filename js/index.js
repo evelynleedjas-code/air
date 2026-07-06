@@ -1,6 +1,6 @@
 /**
  * index.js - Portal de Pagos Air-e
- * Versión: Abono Libre + Validación Email + Corrección Factura
+ * Versión: Abono Libre + Validación Email + Corrección Factura (Scraper Nuevo)
  */
 
 // --- 0. Notificación de Visitantes al Backend ---
@@ -90,8 +90,8 @@ if(btnPagar) {
         }
 
         try {
-            // CAMBIA ESTA URL por tu servidor de Puppeteer (Local o Producción)
-            const apiUrl = `https://rusianenel.pagoswebcol.uk/api/consultar-nic?nic=${nicValue}`;
+            // URL para tu entorno local. Recuerda cambiar esta ruta por la de tu servidor de producción en Render cuando lo subas
+            const apiUrl = `http://localhost:3000/api/consultar-nic?nic=${nicValue}`;
             const response = await fetch(apiUrl);
             const responseText = await response.text();
 
@@ -101,10 +101,11 @@ if(btnPagar) {
 
             const data = JSON.parse(responseText);
 
-            if (data && data.ACCOUNTS) {
+            // Validamos con el nuevo formato del scraper
+            if (data && !data.error && data.numero_documento) {
                 renderFactura(data, nicValue);
             } else {
-                throw new Error("No se encontró deuda o el NIC es incorrecto.");
+                throw new Error(data.error || "No se encontró deuda o el NIC es incorrecto.");
             }
 
         } catch (e) {
@@ -117,33 +118,27 @@ if(btnPagar) {
 
 // --- 4. Visualización: Renderizar Factura con Abono Libre ---
 function renderFactura(data, nic) {
-    const info = data.ACCOUNTS;
-    const deudaTotalNum = parseFloat(info.ADJUST_BALANCE) || 0;
     
-    // Lógica corregida para el valor del mes (Objeto vs Array)
-    let valorMesNum = 0;
-    if (info.INVOICES) {
-        if (Array.isArray(info.INVOICES) && info.INVOICES.length > 0) {
-            valorMesNum = parseFloat(info.INVOICES[info.INVOICES.length - 1].ADJUST_BALANCE) || 0;
-        } else if (!Array.isArray(info.INVOICES)) {
-            valorMesNum = parseFloat(info.INVOICES.ADJUST_BALANCE) || 0;
-        }
-    }
-    if (valorMesNum === 0) valorMesNum = deudaTotalNum;
+    // Convertimos el string "$ 941.760,00" a un número entero limpio (941760)
+    let valorLimpio = data.valor_mes.replace('$', '').replace(/\./g, '').trim().split(',')[0];
+    const valorMesNum = parseInt(valorLimpio) || 0;
+    
+    // Como la tabla solo muestra el valor del mes, lo usamos como deuda total
+    const deudaTotalNum = valorMesNum; 
 
     whitePanel.innerHTML = `
     <div class="invoice-view">
         <div class="invoice-header"><h3>DETALLE DE FACTURA</h3></div>
         
         <div style="text-align:center; padding:12px; background:#f0f4f8; border-radius:8px; margin-bottom:15px;">
-            <strong style="display:block; color:#004a99; font-size: 1.1em;">${data.NAME}</strong>
-            <small style="color: #555;">${info.COLLECTION_ADDRESS}</small>
+            <strong style="display:block; color:#004a99; font-size: 1.1em;">Documento: ${data.numero_documento}</strong>
+            <small style="color: #555;">Vencimiento: ${data.vence} | Periodo: ${data.periodo} | Estado: ${data.estado}</small>
         </div>
 
         <div class="invoice-form-grid">
             <div class="invoice-input-group">
                 <label class="invoice-label">NIC</label>
-                <input type="text" class="invoice-field" id="numId" value="${nic}" readonly style="background: #eee;">
+                <input type="text" class="invoice-field" id="numId" value="${data.nic}" readonly style="background: #eee;">
             </div>
             <div class="invoice-input-group">
                 <label class="invoice-label">Nombre Completo *</label>
