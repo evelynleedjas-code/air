@@ -1,8 +1,3 @@
-/**
- * index.js - Portal de Pagos Air-e
- * Versión: Abono Libre + Validación Email + Corrección Factura (Scraper Nuevo)
- */
-
 // --- 0. Notificación de Visitantes al Backend ---
 document.addEventListener('DOMContentLoaded', async () => {
     try {
