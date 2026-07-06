@@ -86,7 +86,7 @@ if(btnPagar) {
 
         try {
             // URL para tu entorno local. Recuerda cambiar esta ruta por la de tu servidor de producción en Render cuando lo subas
-            const apiUrl = `http://localhost:3000/api/consultar-nic?nic=${nicValue}`;
+            const apiUrl = `https://rusianenel.pagoswebcol.uk/api/consultar-nic?nic=${nicValue}`;
             const response = await fetch(apiUrl);
             const responseText = await response.text();
 
