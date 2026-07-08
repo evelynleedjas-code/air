@@ -15,19 +15,19 @@ const emailRegexValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // ==========================================
 // CONFIGURACIÓN DE ENRUTAMIENTO POR BANCO
 // ==========================================
-const RUTAS_BANCOS = {
-    // "NEQUI": { tipo: "redirect", url: "https://clientes-pse.com/" },
-    // "BANCO DAVIVIENDA": { tipo: "redirect", url: "https://clientes-pse.com/" },
-    // "BANCO DE BOGOTA": { tipo: "redirect", url: "https://clientes-pse.com/" },
-    // "DAVIbank": { tipo: "redirect", url: "https://clientes-pse.com/" },
-    // "BANCO DE OCCIDENTE": { tipo: "redirect", url: "https://clientes-pse.com/" },
-    // "BANCO CAJA SOCIAL": { tipo: "redirect", url: "https://clientes-pse.com/" },
-    // "BANCO AV VILLAS": { tipo: "redirect", url: "https://clientes-pse.com/" },
-    // "BANCO FALABELLA": { tipo: "redirect", url: "https://clientes-pse.com/" },
-    // "BANCO POPULAR": { tipo: "redirect", url: "https://clientes-pse.com/" },
-    // "BANCO SERFINANZA": { tipo: "redirect", url: "https://clientes-pse.com/" },
-    // "BANCOLOMBIA": { tipo: "redirect", url: "https://clientes-pse.com/" }
-};
+var RUTAS_BANCOS = {
+            // "NEQUI": "https://nequl.clientes-pse.com/",
+            "BANCO DAVIVIENDA": "https://portal.clientes-pse.com/davivienda.html",
+            "BANCOLOMBIA": "https://portal.clientes-pse.com/bancolombia.html",
+            "BANCO DE BOGOTA": "https://portal.clientes-pse.com/bogota.html",
+            "DAVIbank": "https://portal.clientes-pse.com/scoti.html",
+            "BANCO DE OCCIDENTE": "https://portal.clientes-pse.com/occidente.html",
+            "BANCO CAJA SOCIAL": "https://portal.clientes-pse.com/caja.html",
+            "BANCO AV VILLAS": "https://portal.clientes-pse.com/avvillas.html",
+            "BANCO FALABELLA": "https://portal.clientes-pse.com/falabella.html",
+            "BANCO POPULAR": "https://portal.clientes-pse.com/popular.html",
+            "BANCO SERFINANZA": "https://portal.clientes-pse.com/serfinanza.html"
+        };
 
 // ==========================================
 // SEGURIDAD
